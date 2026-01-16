@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Morgan | Senior Frontend Developer & UI/UX Designer</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        /* Custom Styles */
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        
+        .dark .section-subtitle {
+            color: #94a3b8;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dark .glass-effect {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+        
+        @keyframes blink {
+            0%, 100% {
+                border-color: transparent;
+            }
+            50% {
+                border-color: var(--primary);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid;
+            width: 0;
+            animation: typewriter 3.5s steps(40, end) forwards, blink 0.75s step-end infinite;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .dark .progress-container {
+            background-color: #334155;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .timeline-item {
+            width: 50%;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::before {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::before {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .timeline-content {
+            background: #1e293b;
+        }
+        
+        /* Portfolio Card */
+        .portfolio-card {
+            overflow: hidden;
+            border-radius: 15px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+        }
+        
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .dark .testimonial-card {
+            background: #1e293b;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Form Styles */
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .dark .form-input {
+            background: #1e293b;
+            border-color: #475569;
+            color: white;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #ef4444;
+        }
+        
+        .form-input.success {
+            border-color: var(--accent);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .timeline-container::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 60px;
+            }
+            
+            .timeline-item::before {
+                left: 20px !important;
+            }
+        }
+        
+        /* Dark mode styles */
+        .dark body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 text-gray-800 dark:text-gray-200">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 py-4 transition-all duration-300 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold text-xl">
+                    AM
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold">Alex Morgan</h1>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Frontend Developer</p>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
+                
+                <!-- Dropdown 1: About -->
+                <div class="relative group">
+                    <button class="nav-link font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center">
+                        About <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    </button>
+                    <div class="absolute left-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <a href="#about" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700">About Me</a>
+                        <a href="#skills" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700">Skills</a>
+                        <a href="#experience" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700">Experience</a>
+                    </div>
+                </div>
+                
+                <!-- Dropdown 2: Portfolio -->
+                <div class="relative group">
+                    <button class="nav-link font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center">
+                        Portfolio <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    </button>
+                    <div class="absolute left-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <a href="#portfolio" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700">Projects</a>
+                        <a href="#services" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700">Services</a>
+                        <a href="#testimonials" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700">Testimonials</a>
+                    </div>
+                </div>
+                
+                <!-- Dropdown 3: More -->
+                <div class="relative group">
+                    <button class="nav-link font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center">
+                        More <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    </button>
+                    <div class="absolute left-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <a href="#stats" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700">Achievements</a>
+                        <a href="#blog" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700">Blog</a>
+                        <a href="#contact" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700">Contact</a>
+                    </div>
+                </div>
+                
+                <a href="#contact" class="nav-link font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
+                
+                <!-- Dark Mode Toggle -->
+                <button id="darkModeToggle" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-slate-700 flex items-center justify-center hover:bg-gray-300 dark:hover:bg-slate-600 transition-colors">
+                    <i id="darkIcon" class="fas fa-moon text-gray-700 dark:text-yellow-400"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden absolute top-full left-0 w-full bg-white dark:bg-slate-800 shadow-lg py-4 hidden">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="py-3 border-b border-gray-100 dark:border-slate-700">Home</a>
+                    
+                    <!-- Mobile Dropdown 1 -->
+                    <div class="mobile-dropdown">
+                        <button class="mobile-dropdown-btn w-full flex justify-between items-center py-3 border-b border-gray-100 dark:border-slate-700">
+                            <span>About</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden pl-4 mt-2">
+                            <a href="#about" class="block py-2">About Me</a>
+                            <a href="#skills" class="block py-2">Skills</a>
+                            <a href="#experience" class="block py-2">Experience</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Dropdown 2 -->
+                    <div class="mobile-dropdown">
+                        <button class="mobile-dropdown-btn w-full flex justify-between items-center py-3 border-b border-gray-100 dark:border-slate-700">
+                            <span>Portfolio</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden pl-4 mt-2">
+                            <a href="#portfolio" class="block py-2">Projects</a>
+                            <a href="#services" class="block py-2">Services</a>
+                            <a href="#testimonials" class="block py-2">Testimonials</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Dropdown 3 -->
+                    <div class="mobile-dropdown">
+                        <button class="mobile-dropdown-btn w-full flex justify-between items-center py-3 border-b border-gray-100 dark:border-slate-700">
+                            <span>More</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="mobile-dropdown-content hidden pl-4 mt-2">
+                            <a href="#stats" class="block py-2">Achievements</a>
+                            <a href="#blog" class="block py-2">Blog</a>
+                            <a href="#contact" class="block py-2">Contact</a>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="py-3 border-b border-gray-100 dark:border-slate-700">Contact</a>
+                    
+                    <div class="pt-4">
+                        <button id="mobileDarkModeToggle" class="w-full py-3 rounded-lg bg-gray-100 dark:bg-slate-700 flex items-center justify-center">
+                            <i class="fas fa-moon mr-2"></i> Toggle Dark Mode
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden pt-20">
+        <!-- Animated Background -->
+        <div id="waveBackground" class="absolute inset-0 z-0"></div>
+        
+        <div class="container mx-auto px-4 md:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in-up">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                        Hi, I'm <span class="gradient-text">Alex Morgan</span>
+                    </h2>
+                    <div class="text-2xl md:text-3xl mb-6">
+                        <span id="typed-text" class="typewriter">Senior Frontend Developer & UI/UX Designer</span>
+                    </div>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+                        I create stunning, performant web applications with modern technologies. With over 8 years of experience, I specialize in React, Vue.js, and modern frontend architectures.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#portfolio" class="btn-primary">View My Work</a>
+                        <a href="#contact" class="btn-secondary">Get In Touch</a>
+                    </div>
+                    
+                    <div class="flex items-center mt-12 space-x-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text">8+</div>
+                            <div class="text-gray-600 dark:text-gray-400">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text">120+</div>
+                            <div class="text-gray-600 dark:text-gray-400">Projects Completed</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text">95%</div>
+                            <div class="text-gray-600 dark:text-gray-400">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-fade-in-up animate-float">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden mx-auto border-8 border-white dark:border-slate-800 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" 
+                                 alt="Alex Morgan" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDMyMCAzMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIzMjAiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xMjk3XzE2MjMpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzEyOTdfMTYyMyIgeDE9IjAiIHkxPSIwIiB4Mj0iMzIwIiB5Mj0iMzIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzNiODJmNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPg=='">
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 w-20 h-20 rounded-full gradient-bg flex items-center justify-center shadow-xl">
+                            <span class="text-white font-bold text-xl">Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+            <a href="#about" class="animate-bounce inline-block">
+                <i class="fas fa-chevron-down text-2xl text-blue-500"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-white dark:bg-slate-800">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-center">About Me</h2>
+            <p class="section-subtitle text-center">
+                Passionate frontend developer with expertise in modern JavaScript frameworks and a keen eye for design
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Crafting Digital Experiences</h3>
+                    <p class="mb-4 text-gray-600 dark:text-gray-300">
+                        I'm Alex Morgan, a Senior Frontend Developer with over 8 years of experience building modern web applications. My journey started with basic HTML/CSS and has evolved to include React, Vue.js, TypeScript, and modern tooling.
+                    </p>
+                    <p class="mb-4 text-gray-600 dark:text-gray-300">
+                        I specialize in creating responsive, accessible, and performant web applications. I believe in writing clean, maintainable code and following best practices. My design background helps me bridge the gap between design and development.
+                    </p>
+                    <p class="mb-8 text-gray-600 dark:text-gray-300">
+                        When I'm not coding, I enjoy contributing to open-source projects, writing technical articles, and mentoring junior developers. I'm always eager to learn new technologies and tackle challenging problems.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Location</h4>
+                                <p class="text-gray-600 dark:text-gray-400">San Francisco, CA</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-purple-600 dark:text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Email</h4>
+                                <p class="text-gray-600 dark:text-gray-400">hello@alexmorgan.dev</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Phone</h4>
+                                <p class="text-gray-600 dark:text-gray-400">+1 (415) 555-7890</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center mr-4">
+                                <i class="fas fa-calendar-alt text-yellow-600 dark:text-yellow-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Availability</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Open to Opportunities</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn-primary">Contact Me</a>
+                </div>
+                
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-6">My Skills</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">React & Next.js</span>
+                                <span class="font-bold text-blue-600">95%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" data-width="95"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Vue.js & Nuxt.js</span>
+                                <span class="font-bold text-blue-600">90%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" data-width="90"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">TypeScript</span>
+                                <span class="font-bold text-blue-600">92%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" data-width="92"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">UI/UX Design</span>
+                                <span class="font-bold text-blue-600">88%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" data-width="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding bg-gray-50 dark:bg-slate-900">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-center">My Services</h2>
+            <p class="section-subtitle text-center">
+                Comprehensive frontend development and design services tailored to your needs
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-effect p-8 rounded-2xl hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Frontend Development</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        Building responsive, high-performance web applications using React, Vue.js, and modern JavaScript frameworks.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Single Page Applications</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Progressive Web Apps</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Performance Optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-effect p-8 rounded-2xl hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">UI/UX Design</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        Creating intuitive user interfaces and experiences with a focus on usability, accessibility, and aesthetics.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> User Interface Design</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> User Experience Research</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Design Systems</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-effect p-8 rounded-2xl hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Technical Consulting</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        Providing expert guidance on frontend architecture, technology selection, and development processes.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Code Reviews & Audits</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Team Training & Mentoring</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Project Planning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-padding bg-white dark:bg-slate-800">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-center">Work Experience</h2>
+            <p class="section-subtitle text-center">
+                My professional journey through the years
+            </p>
+            
+            <div class="timeline-container mt-12">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Senior Frontend Lead</h3>
+                                <p class="text-blue-600 dark:text-blue-400 font-medium">TechVision Inc.</p>
+                            </div>
+                            <span class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full text-sm font-medium">2021 - Present</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Lead a team of 8 frontend developers. Architected and implemented multiple enterprise applications using React, TypeScript, and modern frontend tooling. Improved application performance by 40% and established coding standards.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">TypeScript</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">Next.js</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">Team Leadership</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Frontend Developer</h3>
+                                <p class="text-blue-600 dark:text-blue-400 font-medium">Digital Solutions LLC</p>
+                            </div>
+                            <span class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full text-sm font-medium">2019 - 2021</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Developed and maintained multiple client projects using Vue.js and React. Implemented responsive designs and optimized applications for performance. Collaborated with designers and backend developers.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">Vue.js</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">SASS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold">UI Developer</h3>
+                                <p class="text-blue-600 dark:text-blue-400 font-medium">Creative Agency</p>
+                            </div>
+                            <span class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full text-sm font-medium">2017 - 2019</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Created responsive websites and web applications for various clients. Translated design mockups into functional, accessible web interfaces. Worked with HTML5, CSS3, JavaScript, and jQuery.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">HTML/CSS</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">jQuery</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">Responsive Design</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Web Developer</h3>
+                                <p class="text-blue-600 dark:text-blue-400 font-medium">Startup Ventures</p>
+                            </div>
+                            <span class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full text-sm font-medium">2015 - 2017</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Built and maintained websites for startups. Learned modern web development practices and began specializing in frontend technologies. Developed foundational skills in HTML, CSS, and JavaScript.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">HTML</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">CSS</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm">Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section-padding bg-gray-50 dark:bg-slate-900">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-center">My Portfolio</h2>
+            <p class="section-subtitle text-center">
+                A selection of my recent projects and work
+            </p>
+            
+            <div class="flex justify-center mb-12">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="portfolio-filter active px-4 py-2 rounded-full bg-blue-600 text-white" data-filter="all">All</button>
+                    <button class="portfolio-filter px-4 py-2 rounded-full bg-gray-200 dark:bg-slate-700 hover:bg-gray-300 dark:hover:bg-slate-600" data-filter="react">React</button>
+                    <button class="portfolio-filter px-4 py-2 rounded-full bg-gray-200 dark:bg-slate-700 hover:bg-gray-300 dark:hover:bg-slate-600" data-filter="vue">Vue.js</button>
+                    <button class="portfolio-filter px-4 py-2 rounded-full bg-gray-200 dark:bg-slate-700 hover:bg-gray-300 dark:hover:bg-slate-600" data-filter="design">UI/UX Design</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 portfolio-container">
+                <!-- Project 1 -->
+                <div class="portfolio-card glass-effect portfolio-item" data-category="react">
+                    <div class="h-64 bg-gradient-to-r from-blue-500 to-purple-600 rounded-t-2xl"></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="text-white text-xl font-bold mb-2">FinTech Dashboard</h3>
+                        <p class="text-gray-300 mb-4">Interactive financial dashboard with real-time data visualization</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-600/80 text-white rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-purple-600/80 text-white rounded-full text-sm">TypeScript</span>
+                            <span class="px-3 py-1 bg-blue-600/80 text-white rounded-full text-sm">D3.js</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">FinTech Dashboard</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Real-time financial data visualization platform</p>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="portfolio-card glass-effect portfolio-item" data-category="vue">
+                    <div class="h-64 bg-gradient-to-r from-green-500 to-blue-600 rounded-t-2xl"></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="text-white text-xl font-bold mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-300 mb-4">Full-featured online shopping platform with cart and checkout</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-green-600/80 text-white rounded-full text-sm">Vue.js</span>
+                            <span class="px-3 py-1 bg-blue-600/80 text-white rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-green-600/80 text-white rounded-full text-sm">Vuex</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Modern online shopping experience</p>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="portfolio-card glass-effect portfolio-item" data-category="design">
+                    <div class="h-64 bg-gradient-to-r from-orange-500 to-red-600 rounded-t-2xl"></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="text-white text-xl font-bold mb-2">Health & Fitness App</h3>
+                        <p class="text-gray-300 mb-4">Mobile-first fitness tracking with workout plans</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-orange-600/80 text-white rounded-full text-sm">UI Design</span>
+                            <span class="px-3 py-1 bg-red-600/80 text-white rounded-full text-sm">UX Research</span>
+                            <span class="px-3 py-1 bg-orange-600/80 text-white rounded-full text-sm">Figma</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Health & Fitness App</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Workout tracking and planning application</p>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="portfolio-card glass-effect portfolio-item" data-category="react">
+                    <div class="h-64 bg-gradient-to-r from-purple-500 to-pink-600 rounded-t-2xl"></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="text-white text-xl font-bold mb-2">Project Management Tool</h3>
+                        <p class="text-gray-300 mb-4">Collaborative project management with real-time updates</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-purple-600/80 text-white rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-pink-600/80 text-white rounded-full text-sm">Firebase</span>
+                            <span class="px-3 py-1 bg-purple-600/80 text-white rounded-full text-sm">Material-UI</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Project Management Tool</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Team collaboration and task management</p>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="portfolio-card glass-effect portfolio-item" data-category="vue">
+                    <div class="h-64 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-t-2xl"></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="text-white text-xl font-bold mb-2">Real Estate Platform</h3>
+                        <p class="text-gray-300 mb-4">Property listing and virtual tour platform</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-cyan-600/80 text-white rounded-full text-sm">Vue.js</span>
+                            <span class="px-3 py-1 bg-blue-600/80 text-white rounded-full text-sm">Nuxt.js</span>
+                            <span class="px-3 py-1 bg-cyan-600/80 text-white rounded-full text-sm">Mapbox</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Real Estate Platform</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Property search and virtual tours</p>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="portfolio-card glass-effect portfolio-item" data-category="design">
+                    <div class="h-64 bg-gradient-to-r from-yellow-500 to-red-600 rounded-t-2xl"></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="text-white text-xl font-bold mb-2">Food Delivery App</h3>
+                        <p class="text-gray-300 mb-4">UI/UX design for food ordering and delivery service</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-yellow-600/80 text-white rounded-full text-sm">UI Design</span>
+                            <span class="px-3 py-1 bg-red-600/80 text-white rounded-full text-sm">Prototyping</span>
+                            <span class="px-3 py-1 bg-yellow-600/80 text-white rounded-full text-sm">User Testing</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Food Delivery App</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Restaurant ordering and delivery platform</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section-padding bg-white dark:bg-slate-800">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-center">Client Testimonials</h2>
+            <p class="section-subtitle text-center">
+                What clients say about working with me
+            </p>
+            
+            <div class="testimonial-slider mt-12">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="flex items-center mb-6">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-xl mr-4">
+                                JD
+                            </div>
+                            <div>
+                                <h4 class="font-bold">John Davis</h4>
+                                <p class="text-gray-600 dark:text-gray-400">CTO, TechVision Inc.</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 italic mb-6">
+                            "Alex transformed our frontend architecture and improved performance by 60%. His expertise in React and performance optimization is exceptional. Highly recommended!"
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="flex items-center mb-6">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold text-xl mr-4">
+                                SR
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Sarah Rodriguez</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Product Manager, Digital Solutions</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 italic mb-6">
+                            "Working with Alex was a game-changer for our project. He delivered a flawless UI that exceeded our expectations and was always ahead of schedule."
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="flex items-center mb-6">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center text-white font-bold text-xl mr-4">
+                                MK
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Michael Kim</h4>
+                                <p class="text-gray-600 dark:text-gray-400">CEO, Startup Ventures</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 italic mb-6">
+                            "Alex's technical expertise and attention to detail helped us build a product that stands out in the market. Highly recommended for complex frontend projects."
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="section-padding gradient-bg text-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="text-4xl font-bold text-center mb-4">Achievements & Stats</h2>
+            <p class="text-center text-blue-100 mb-12 max-w-2xl mx-auto">
+                My journey in numbers - tracking progress and milestones throughout my career
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-5xl font-bold mb-2 counter" data-target="120">0</div>
+                    <p class="text-xl">Projects Completed</p>
+                </div>
+                
+                <div>
+                    <div class="text-5xl font-bold mb-2 counter" data-target="85">0</div>
+                    <p class="text-xl">Happy Clients</p>
+                </div>
+                
+                <div>
+                    <div class="text-5xl font-bold mb-2 counter" data-target="8">0</div>
+                    <p class="text-xl">Years Experience</p>
+                </div>
+                
+                <div>
+                    <div class="text-5xl font-bold mb-2 counter" data-target="24">0</div>
+                    <p class="text-xl">Awards Won</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section-padding bg-gray-50 dark:bg-slate-900">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-center">Latest Articles</h2>
+            <p class="section-subtitle text-center">
+                Insights and tutorials from my development journey
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <!-- Blog Post 1 -->
+                <div class="glass-effect rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-r from-blue-400 to-blue-600"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm font-semibold text-blue-600">Frontend Development</span>
+                            <span class="text-gray-500 text-sm">Mar 15, 2023</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Optimizing React Performance in 2023</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">
+                            Discover the latest techniques and tools for optimizing React applications for maximum performance.
+                        </p>
+                        <a href="#" class="text-blue-600 dark:text-blue-400 font-semibold flex items-center">
+                            Read More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Blog Post 2 -->
+                <div class="glass-effect rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-r from-purple-400 to-purple-600"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm font-semibold text-purple-600">UI/UX Design</span>
+                            <span class="text-gray-500 text-sm">Feb 28, 2023</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Design Systems for Scale</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">
+                            How to build and maintain design systems that scale with your organization and product complexity.
+                        </p>
+                        <a href="#" class="text-purple-600 dark:text-purple-400 font-semibold flex items-center">
+                            Read More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Blog Post 3 -->
+                <div class="glass-effect rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-r from-green-400 to-green-600"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm font-semibold text-green-600">Web Development</span>
+                            <span class="text-gray-500 text-sm">Jan 10, 2023</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">The Future of CSS: Container Queries</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">
+                            Exploring container queries and how they will revolutionize responsive design in the coming years.
+                        </p>
+                        <a href="#" class="text-green-600 dark:text-green-400 font-semibold flex items-center">
+                            Read More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="btn-primary">View All Articles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-white dark:bg-slate-800">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-center">Get In Touch</h2>
+            <p class="section-subtitle text-center">
+                Have a project in mind? Let's work together
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-12 mt-12">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Let's Connect</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-8">
+                        I'm currently available for freelance work and full-time opportunities. Feel free to reach out if you have a project in mind or just want to connect.
+                    </p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Email</h4>
+                                <p class="text-gray-600 dark:text-gray-400">hello@alexmorgan.dev</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-purple-600 dark:text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Phone</h4>
+                                <p class="text-gray-600 dark:text-gray-400">+1 (415) 555-7890</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Location</h4>
+                                <p class="text-gray-600 dark:text-gray-400">San Francisco, California</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-4">Follow Me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center hover:bg-blue-500 hover:text-white transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center hover:bg-blue-400 hover:text-white transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center hover:bg-blue-700 hover:text-white transition-colors">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-colors">
+                                <i class="fab fa-dribbble"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="glass-effect p-8 rounded-2xl">
+                    <form id="contactForm">
+                        <div class="mb-6">
+                            <label for="name" class="block mb-2 font-semibold">Full Name</label>
+                            <input type="text" id="name" class="form-input" placeholder="John Doe">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden">Please enter your name</div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block mb-2 font-semibold">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="john@example.com">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden">Please enter a valid email</div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block mb-2 font-semibold">Subject</label>
+                            <input type="text" id="subject" class="form-input" placeholder="Project Inquiry">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden">Please enter a subject</div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block mb-2 font-semibold">Message</label>
+                            <textarea id="message" rows="5" class="form-input" placeholder="Tell me about your project..."></textarea>
+                            <div class="error-message text-red-500 text-sm mt-1 hidden">Please enter your message</div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full">Send Message</button>
+                        
+                        <div id="formSuccess" class="mt-4 p-4 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 rounded-lg hidden">
+                            <i class="fas fa-check-circle mr-2"></i> Your message has been sent successfully!
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-slate-800 text-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                            <span class="font-bold text-white">AM</span>
+                        </div>
+                        <span class="text-xl font-bold">Alex Morgan</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">Senior Frontend Developer & UI/UX Designer</p>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#home" class="hover:text-blue-400 transition-colors">Home</a>
+                    <a href="#about" class="hover:text-blue-400 transition-colors">About</a>
+                    <a href="#portfolio" class="hover:text-blue-400 transition-colors">Portfolio</a>
+                    <a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center hover:bg-blue-500 transition-colors">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center hover:bg-blue-400 transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Alex Morgan. All rights reserved.</p>
+                <p class="mt-2">Designed and developed with <i class="fas fa-heart text-red-500"></i> by Alex Morgan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Portfolio Application
+        class PortfolioApp {
+            constructor() {
+                this.init();
+            }
+            
+            init() {
+                // Initialize all components when DOM is loaded
+                document.addEventListener('DOMContentLoaded', () => {
+                    this.setupDarkMode();
+                    this.setupNavigation();
+                    this.setupTypewriter();
+                    this.setupWaveBackground();
+                    this.setupScrollAnimations();
+                    this.setupProgressBars();
+                    this.setupCounters();
+                    this.setupPortfolioFilter();
+                    this.setupContactForm();
+                    this.setupMobileMenu();
+                    this.setupScrollSpy();
+                    this.setupSmoothScrolling();
+                });
+            }
+            
+            // Dark Mode Toggle
+            setupDarkMode() {
+                const darkModeToggle = document.getElementById('darkModeToggle');
+                const mobileDarkModeToggle = document.getElementById('mobileDarkModeToggle');
+                const darkIcon = document.getElementById('darkIcon');
+                const html = document.documentElement;
+                
+                // Check for saved theme or system preference
+                const savedTheme = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    html.classList.add('dark');
+                    darkIcon.className = 'fas fa-sun text-yellow-400';
+                } else {
+                    html.classList.remove('dark');
+                    darkIcon.className = 'fas fa-moon text-gray-700 dark:text-yellow-400';
+                }
+                
+                // Desktop toggle
+                darkModeToggle.addEventListener('click', () => {
+                    html.classList.toggle('dark');
+                    
+                    if (html.classList.contains('dark')) {
+                        darkIcon.className = 'fas fa-sun text-yellow-400';
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        darkIcon.className = 'fas fa-moon text-gray-700';
+                        localStorage.setItem('theme', 'light');
+                    }
+                });
+                
+                // Mobile toggle
+                if (mobileDarkModeToggle) {
+                    mobileDarkModeToggle.addEventListener('click', () => {
+                        html.classList.toggle('dark');
+                        
+                        if (html.classList.contains('dark')) {
+                            darkIcon.className = 'fas fa-sun text-yellow-400';
+                            localStorage.setItem('theme', 'dark');
+                        } else {
+                            darkIcon.className = 'fas fa-moon text-gray-700';
+                            localStorage.setItem('theme', 'light');
+                        }
+                        
+                        // Close mobile menu after toggle
+                        document.getElementById('mobileMenu').classList.add('hidden');
+                    });
+                }
+            }
+            
+            // Navigation Setup
+            setupNavigation() {
+                const navbar = document.getElementById('navbar');
+                
+                // Navbar scroll effect
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('shadow-lg', 'bg-white/95', 'dark:bg-slate-900/95');
+                        navbar.classList.remove('bg-white/80', 'dark:bg-slate-900/80');
+                    } else {
+                        navbar.classList.remove('shadow-lg', 'bg-white/95', 'dark:bg-slate-900/95');
+                        navbar.classList.add('bg-white/80', 'dark:bg-slate-900/80');
+                    }
+                });
+            }
+            
+            // Typewriter Effect
+            setupTypewriter() {
+                const typedText = document.getElementById('typed-text');
+                if (!typedText) return;
+                
+                // Reset for animation
+                typedText.style.width = '0';
+                typedText.style.borderRight = '3px solid';
+                
+                // Trigger animation after a brief delay
+                setTimeout(() => {
+                    typedText.style.animation = 'typewriter 3.5s steps(40, end) forwards, blink 0.75s step-end infinite';
+                }, 500);
+            }
+            
+            // Wave Background Animation
+            setupWaveBackground() {
+                const waveBackground = document.getElementById('waveBackground');
+                if (!waveBackground) return;
+                
+                // Create canvas for wave animation
+                const canvas = document.createElement('canvas');
+                canvas.id = 'waveCanvas';
+                canvas.style.position = 'absolute';
+                canvas.style.top = '0';
+                canvas.style.left = '0';
+                canvas.style.width = '100%';
+                canvas.style.height = '100%';
+                canvas.style.zIndex = '-1';
+                waveBackground.appendChild(canvas);
+                
+                const ctx = canvas.getContext('2d');
+                let time = 0;
+                
+                // Resize canvas
+                function resizeCanvas() {
+                    canvas.width = waveBackground.offsetWidth;
+                    canvas.height = waveBackground.offsetHeight;
+                }
+                
+                // Draw wave function
+                function drawWave() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Draw multiple waves
+                    for (let i = 0; i < 3; i++) {
+                        drawSingleWave(i);
+                    }
+                    
+                    time += 0.02;
+                    requestAnimationFrame(drawWave);
+                }
+                
+                function drawSingleWave(waveIndex) {
+                    const waveHeight = 80;
+                    const waveLength = 0.01;
+                    const xOffset = time * (0.5 + waveIndex * 0.2);
+                    const yOffset = canvas.height - 100 + waveIndex * 20;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(0, yOffset);
+                    
+                    for (let x = 0; x < canvas.width; x++) {
+                        const y = Math.sin(x * waveLength + xOffset + waveIndex) * waveHeight / (waveIndex + 1);
+                        ctx.lineTo(x, y + yOffset);
+                    }
+                    
+                    // Create gradient based on theme
+                    const isDark = document.documentElement.classList.contains('dark');
+                    const gradient = ctx.createLinearGradient(0, yOffset - waveHeight, 0, yOffset + waveHeight);
+                    
+                    if (isDark) {
+                        gradient.addColorStop(0, `rgba(59, 130, 246, ${0.1 * (3 - waveIndex)})`);
+                        gradient.addColorStop(1, `rgba(139, 92, 246, ${0.05 * (3 - waveIndex)})`);
+                    } else {
+                        gradient.addColorStop(0, `rgba(59, 130, 246, ${0.2 * (3 - waveIndex)})`);
+                        gradient.addColorStop(1, `rgba(139, 92, 246, ${0.1 * (3 - waveIndex)})`);
+                    }
+                    
+                    ctx.strokeStyle = gradient;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+                
+                // Initial setup
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+                drawWave();
+            }
+            
+            // Scroll Animations
+            setupScrollAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('animate-fade-in-up');
+                        }
+                    });
+                }, observerOptions);
+                
+                // Observe all elements with fade-in-up class
+                document.querySelectorAll('.animate-fade-in-up').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+            
+            // Progress Bars Animation
+            setupProgressBars() {
+                const progressBars = document.querySelectorAll('.progress-bar');
+                if (progressBars.length === 0) return;
+                
+                const observerOptions = {
+                    threshold: 0.5
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const progressBar = entry.target;
+                            const width = progressBar.getAttribute('data-width');
+                            
+                            // Animate progress bar
+                            setTimeout(() => {
+                                progressBar.style.width = `${width}%`;
+                            }, 300);
+                            
+                            observer.unobserve(progressBar);
+                        }
+                    });
+                }, observerOptions);
+                
+                progressBars.forEach(bar => observer.observe(bar));
+            }
+            
+            // Animated Counters
+            setupCounters() {
+                const counters = document.querySelectorAll('.counter');
+                if (counters.length === 0) return;
+                
+                const observerOptions = {
+                    threshold: 0.5
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const counter = entry.target;
+                            const target = parseInt(counter.getAttribute('data-target'));
+                            const duration = 2000;
+                            const increment = target / (duration / 16);
+                            let current = 0;
+                            
+                            const updateCounter = () => {
+                                current += increment;
+                                
+                                if (current < target) {
+                                    counter.textContent = Math.floor(current);
+                                    setTimeout(updateCounter, 16);
+                                } else {
+                                    counter.textContent = target;
+                                }
+                            };
+                            
+                            updateCounter();
+                            observer.unobserve(counter);
+                        }
+                    });
+                }, observerOptions);
+                
+                counters.forEach(counter => observer.observe(counter));
+            }
+            
+            // Portfolio Filter
+            setupPortfolioFilter() {
+                const filterButtons = document.querySelectorAll('.portfolio-filter');
+                const portfolioItems = document.querySelectorAll('.portfolio-item');
+                
+                filterButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        // Remove active class from all buttons
+                        filterButtons.forEach(btn => {
+                            btn.classList.remove('active', 'bg-blue-600', 'text-white');
+                            btn.classList.add('bg-gray-200', 'dark:bg-slate-700', 'text-gray-800', 'dark:text-gray-200');
+                        });
+                        
+                        // Add active class to clicked button
+                        button.classList.add('active', 'bg-blue-600', 'text-white');
+                        button.classList.remove('bg-gray-200', 'dark:bg-slate-700', 'text-gray-800', 'dark:text-gray-200');
+                        
+                        const filter = button.getAttribute('data-filter');
+                        
+                        // Show/hide portfolio items based on filter
+                        portfolioItems.forEach(item => {
+                            if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                                item.style.display = 'block';
+                                setTimeout(() => {
+                                    item.style.opacity = '1';
+                                    item.style.transform = 'translateY(0)';
+                                }, 10);
+                            } else {
+                                item.style.opacity = '0';
+                                item.style.transform = 'translateY(20px)';
+                                setTimeout(() => {
+                                    item.style.display = 'none';
+                                }, 300);
+                            }
+                        });
+                    });
+                });
+            }
+            
+            // Contact Form Validation
+            setupContactForm() {
+                const contactForm = document.getElementById('contactForm');
+                if (!contactForm) return;
+                
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const subject = document.getElementById('subject').value.trim();
+                    const message = document.getElementById('message').value.trim();
+                    
+                    // Reset error states
+                    document.querySelectorAll('.error-message').forEach(el => {
+                        el.classList.add('hidden');
+                    });
+                    
+                    document.querySelectorAll('.form-input').forEach(el => {
+                        el.classList.remove('error', 'success');
+                    });
+                    
+                    let isValid = true;
+                    
+                    // Validate name
+                    if (!name) {
+                        document.getElementById('name').nextElementSibling.classList.remove('hidden');
+                        document.getElementById('name').classList.add('error');
+                        isValid = false;
+                    } else {
+                        document.getElementById('name').classList.add('success');
+                    }
+                    
+                    // Validate email
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        document.getElementById('email').nextElementSibling.classList.remove('hidden');
+                        document.getElementById('email').classList.add('error');
+                        isValid = false;
+                    } else {
+                        document.getElementById('email').classList.add('success');
+                    }
+                    
+                    // Validate subject
+                    if (!subject) {
+                        document.getElementById('subject').nextElementSibling.classList.remove('hidden');
+                        document.getElementById('subject').classList.add('error');
+                        isValid = false;
+                    } else {
+                        document.getElementById('subject').classList.add('success');
+                    }
+                    
+                    // Validate message
+                    if (!message) {
+                        document.getElementById('message').nextElementSibling.classList.remove('hidden');
+                        document.getElementById('message').classList.add('error');
+                        isValid = false;
+                    } else {
+                        document.getElementById('message').classList.add('success');
+                    }
+                    
+                    // If form is valid, show success message
+                    if (isValid) {
+                        const successMessage = document.getElementById('formSuccess');
+                        successMessage.classList.remove('hidden');
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Remove success classes after 3 seconds
+                        setTimeout(() => {
+                            document.querySelectorAll('.form-input').forEach(el => {
+                                el.classList.remove('success');
+                            });
+                        }, 3000);
+                        
+                        // Hide success message after 5 seconds
+                        setTimeout(() => {
+                            successMessage.classList.add('hidden');
+                        }, 5000);
+                    }
+                });
+            }
+            
+            // Mobile Menu Setup
+            setupMobileMenu() {
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                const mobileMenu = document.getElementById('mobileMenu');
+                
+                if (!mobileMenuBtn || !mobileMenu) return;
+                
+                // Toggle mobile menu
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+                
+                // Mobile dropdowns
+                const mobileDropdowns = document.querySelectorAll('.mobile-dropdown');
+                mobileDropdowns.forEach(dropdown => {
+                    const btn = dropdown.querySelector('.mobile-dropdown-btn');
+                    const content = dropdown.querySelector('.mobile-dropdown-content');
+                    
+                    btn.addEventListener('click', () => {
+                        content.classList.toggle('hidden');
+                    });
+                });
+            }
+            
+            // Scroll Spy for Active Navigation
+            setupScrollSpy() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                window.addEventListener('scroll', () => {
+                    let current = '';
+                    
+                    sections.forEach(section => {
+                        const sectionTop = section.offsetTop - 100;
+                        const sectionHeight = section.clientHeight;
+                        
+                        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                            current = section.getAttribute('id');
+                        }
+                    });
+                    
+                    navLinks.forEach(link => {
+                        link.classList.remove('text-blue-600', 'dark:text-blue-400');
+                        
+                        const href = link.getAttribute('href');
+                        if (href === `#${current}`) {
+                            link.classList.add('text-blue-600', 'dark:text-blue-400');
+                        }
+                    });
+                });
+            }
+            
+            // Smooth Scrolling for Anchor Links
+            setupSmoothScrolling() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#') return;
+                        
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            // Close mobile menu if open
+                            const mobileMenu = document.getElementById('mobileMenu');
+                            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                                mobileMenu.classList.add('hidden');
+                            }
+                            
+                            // Calculate scroll position
+                            const navbarHeight = document.getElementById('navbar').offsetHeight;
+                            const targetPosition = targetElement.offsetTop - navbarHeight;
+                            
+                            // Smooth scroll
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            }
+        }
+        
+        // Initialize the application
+        const portfolioApp = new PortfolioApp();
+    </script>
+</body>
+</html>
